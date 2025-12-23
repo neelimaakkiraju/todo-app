@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, shrink-to-fit=no"
+    />
+    <title>Todos · Modern Checklist</title>
+    <link
+      rel="stylesheet"
+      href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"
+      integrity="sha384-JcKb8q3iqJ61gNV9KGb8thSsNjpSL0n8PARn9HuZOnIxN0hoP+VmmDGMN5t9UJ0Z"
+      crossorigin="anonymous"
+    />
+    <script
+      src="https://code.jquery.com/jquery-3.5.1.slim.min.js"
+      integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"
+      integrity="sha384-9/reFTGAW83EW2RDu2S0VKaIzap3H66lZH81PoYlFhbGU+6BZp6G7niu735Sk7lN"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"
+      integrity="sha384-B4gt1jrGC7Jh4AgTPSdUtOBvfO8shuf57BaghqFfPlYxofvL8/KUEfYiJOMMV+rV"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      src="https://kit.fontawesome.com/5f59ca6ad3.js"
+      crossorigin="anonymous"
+    ></script>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <div class="todos-bg-container">
+      <div class="container py-5">
+        <div class="row justify-content-center">
+          <div class="col-12 col-lg-10">
+            <header
+              class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-4"
+            >
+              <div>
+                <p class="eyebrow mb-1">Today</p>
+                <h1 class="todos-heading mb-1">Your Tasks</h1>
+                <p class="subtitle mb-0">
+                  Capture, focus, and track progress at a glance.
+                </p>
+              </div>
+              <div class="pill live-pill mt-3 mt-md-0">
+                <i class="fas fa-cloud"></i>
+                Auto-saved locally
+              </div>
+            </header>
+
+            <div class="card todo-card shadow-sm">
+              <div class="card-body">
+                <div
+                  class="create-task-heading d-flex justify-content-between align-items-center mb-3"
+                >
+                  <div>
+                    <span class="create-task-heading-subpart">Create</span> Task
+                  </div>
+                  <div class="small text-muted">Press Enter to add quickly</div>
+                </div>
+
+                <div class="input-group add-task-group mb-3">
+                  <input
+                    type="text"
+                    id="todoUserInput"
+                    class="form-control todo-user-input"
+                    placeholder="What needs to be done?"
+                    aria-label="Todo text"
+                  />
+                  <div class="input-group-append">
+                    <button class="btn button" id="addTodoButton" type="button">
+                      Add
+                    </button>
+                  </div>
+                </div>
+
+                <div class="d-flex flex-wrap align-items-center stats-row">
+                  <div class="stat-badge">
+                    <span class="label">Total</span>
+                    <span class="value" id="totalCount">0</span>
+                  </div>
+                  <div class="stat-badge">
+                    <span class="label">Active</span>
+                    <span class="value" id="activeCount">0</span>
+                  </div>
+                  <div class="stat-badge">
+                    <span class="label">Completed</span>
+                    <span class="value" id="completedCount">0</span>
+                  </div>
+                  <div class="ml-auto d-flex flex-wrap">
+                    <div
+                      class="btn-group filter-group"
+                      role="group"
+                      aria-label="Filter todos"
+                    >
+                      <button
+                        type="button"
+                        class="btn filter-btn active"
+                        data-filter="all"
+                        id="filterAll"
+                      >
+                        All
+                      </button>
+                      <button
+                        type="button"
+                        class="btn filter-btn"
+                        data-filter="active"
+                        id="filterActive"
+                      >
+                        Active
+                      </button>
+                      <button
+                        type="button"
+                        class="btn filter-btn"
+                        data-filter="completed"
+                        id="filterCompleted"
+                      >
+                        Done
+                      </button>
+                    </div>
+                    <button
+                      class="btn button ghost ml-2"
+                      id="clearCompletedButton"
+                      type="button"
+                    >
+                      <i class="fas fa-broom"></i>
+                      Clear done
+                    </button>
+                    <button
+                      class="btn button outline ml-2"
+                      id="saveTodoButton"
+                      type="button"
+                    >
+                      <i class="fas fa-save"></i>
+                      Save
+                    </button>
+                  </div>
+                </div>
+
+                <h2 class="todo-items-heading mt-4 mb-3">
+                  My <span class="todo-items-heading-subpart">Tasks</span>
+                </h2>
+
+                <ul
+                  class="todo-items-container list-unstyled"
+                  id="todoItemsContainer"
+                ></ul>
+                <div class="empty-state d-none" id="emptyState">
+                  <div class="empty-icon">
+                    <i class="far fa-check-circle"></i>
+                  </div>
+                  <p class="mb-1 font-weight-bold">Nothing here yet</p>
+                  <p class="text-muted mb-0">
+                    Add your first task to get started.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
