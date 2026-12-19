@@ -18,6 +18,8 @@ const els = {
   active: $("activeCount"),
   completed: $("completedCount"),
   progress: $("progressBar"),
+  ring: $("progressRing"),
+  pct: $("progressPct"),
   empty: $("emptyState"),
   emptyTitle: $("emptyTitle"),
   emptyText: $("emptyText"),
@@ -111,7 +113,10 @@ function renderStats() {
   els.total.textContent = total;
   els.active.textContent = total - done;
   els.completed.textContent = done;
-  els.progress.style.width = total ? `${Math.round((done / total) * 100)}%` : "0%";
+  const pct = total ? Math.round((done / total) * 100) : 0;
+  els.progress.style.width = `${pct}%`;
+  els.ring.style.strokeDasharray = `${pct} 100`;
+  els.pct.textContent = `${pct}%`;
   els.clear.disabled = done === 0;
 }
 

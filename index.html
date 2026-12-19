@@ -4,17 +4,18 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#1F8A95" />
     <meta
       name="description"
       content="Task Planner — a fast, private to-do list with inline editing, filters, undo and dark mode. Everything is saved in your browser."
     />
     <title>Task Planner · Modern Checklist</title>
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%236d4aff'/%3E%3Cpath d='M9 17l5 5 9-11' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231F8A95'/%3E%3Cpath d='M9 17l5 5 9-11' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
     />
     <link rel="stylesheet" href="styles.css" />
   </head>
@@ -22,18 +23,20 @@
   <body>
     <a class="skip-link" href="#todoUserInput">Skip to add task</a>
 
+    <div class="glow glow-a" aria-hidden="true"></div>
+    <div class="glow glow-b" aria-hidden="true"></div>
+
     <main class="app">
-      <header class="header">
-        <div>
-          <p class="eyebrow" id="today">Today</p>
-          <h1>Your Tasks</h1>
-          <p class="subtitle">Capture, focus, and track progress at a glance.</p>
-        </div>
+      <nav class="topbar">
+        <a class="brand" href="./" aria-label="Task Planner home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+          </span>
+          Task Planner
+        </a>
         <div class="header-actions">
           <span class="pill">
-            <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
-              <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M20 6 9 17l-5-5" />
-            </svg>
+            <span class="pulse" aria-hidden="true"></span>
             Auto-saved locally
           </span>
           <button id="themeToggle" class="icon-btn" type="button" aria-label="Switch to dark mode">
@@ -42,58 +45,81 @@
             </svg>
           </button>
         </div>
-      </header>
+      </nav>
 
-      <section class="card" aria-labelledby="create-heading">
-        <div class="card-head">
-          <h2 id="create-heading"><span class="accent">Create</span> task</h2>
-          <p class="hint">Press <kbd>Enter</kbd> to add</p>
-        </div>
+      <div class="layout">
+        <aside class="summary" aria-label="Progress summary">
+          <p class="eyebrow" id="today">Today</p>
+          <h1>Your Tasks</h1>
+          <p class="subtitle">Capture, focus, and track progress at a glance.</p>
 
-        <form id="addForm" class="add-form" autocomplete="off">
-          <label class="sr-only" for="todoUserInput">New task</label>
-          <input
-            type="text"
-            id="todoUserInput"
-            class="text-input"
-            placeholder="What needs to be done?"
-            maxlength="200"
-            enterkeyhint="done"
-          />
-          <button class="btn primary" id="addTodoButton" type="submit">Add</button>
-        </form>
+          <div class="ring-wrap">
+            <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+              <circle class="ring-track" cx="60" cy="60" r="52" />
+              <circle class="ring-fill" id="progressRing" cx="60" cy="60" r="52" pathLength="100" />
+            </svg>
+            <div class="ring-label">
+              <strong id="progressPct">0%</strong>
+              <span>complete</span>
+            </div>
+          </div>
 
-        <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+          <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
 
-        <div class="toolbar">
           <dl class="stats">
             <div class="stat"><dt>Total</dt><dd id="totalCount">0</dd></div>
             <div class="stat"><dt>Active</dt><dd id="activeCount">0</dd></div>
             <div class="stat"><dt>Completed</dt><dd id="completedCount">0</dd></div>
           </dl>
+        </aside>
 
-          <div class="controls">
-            <div class="segmented" role="group" aria-label="Filter tasks">
-              <button type="button" class="seg active" data-filter="all" aria-pressed="true">All</button>
-              <button type="button" class="seg" data-filter="active" aria-pressed="false">Active</button>
-              <button type="button" class="seg" data-filter="completed" aria-pressed="false">Done</button>
-            </div>
-            <button class="btn ghost" id="clearCompletedButton" type="button">Clear done</button>
+        <section class="card" aria-labelledby="create-heading">
+          <div class="card-head">
+            <h2 id="create-heading"><span class="accent">Create</span> task</h2>
+            <p class="hint">Press <kbd>Enter</kbd> to add</p>
           </div>
-        </div>
 
-        <h2 class="list-heading">My <span class="accent">tasks</span></h2>
+          <form id="addForm" class="add-form" autocomplete="off">
+            <label class="sr-only" for="todoUserInput">New task</label>
+            <span class="input-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M12 5v14M5 12h14" /></svg>
+            </span>
+            <input
+              type="text"
+              id="todoUserInput"
+              class="text-input"
+              placeholder="What needs to be done?"
+              maxlength="200"
+              enterkeyhint="done"
+            />
+            <button class="btn primary" id="addTodoButton" type="submit">Add</button>
+          </form>
 
-        <ul class="todo-list" id="todoItemsContainer"></ul>
+          <div class="toolbar">
+            <h2 class="list-heading">My <span class="accent">tasks</span></h2>
+            <div class="controls">
+              <div class="segmented" role="group" aria-label="Filter tasks">
+                <button type="button" class="seg active" data-filter="all" aria-pressed="true">All</button>
+                <button type="button" class="seg" data-filter="active" aria-pressed="false">Active</button>
+                <button type="button" class="seg" data-filter="completed" aria-pressed="false">Done</button>
+              </div>
+              <button class="btn ghost" id="clearCompletedButton" type="button">Clear done</button>
+            </div>
+          </div>
 
-        <div class="empty" id="emptyState" hidden>
-          <div class="empty-icon" aria-hidden="true">✓</div>
-          <p class="empty-title" id="emptyTitle">Nothing here yet</p>
-          <p class="empty-text" id="emptyText">Add your first task to get started.</p>
-        </div>
+          <ul class="todo-list" id="todoItemsContainer"></ul>
 
-        <p class="sr-only" id="liveRegion" role="status" aria-live="polite"></p>
-      </section>
+          <div class="empty" id="emptyState" hidden>
+            <div class="empty-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+            </div>
+            <p class="empty-title" id="emptyTitle">Nothing here yet</p>
+            <p class="empty-text" id="emptyText">Add your first task to get started.</p>
+          </div>
+
+          <p class="sr-only" id="liveRegion" role="status" aria-live="polite"></p>
+        </section>
+      </div>
 
       <p class="footer">
         Tip: double-click a task (or press <kbd>F2</kbd>) to edit it. Built by
